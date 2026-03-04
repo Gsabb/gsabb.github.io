@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GS Automation - Automation Consulting Solutions</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Sora', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 0.25rem;
+            background: transparent;
+            padding: 0;
+            border-radius: 0.375rem;
+        }
+
+        .lang-btn {
+            padding: 0.375rem 0.625rem;
+            border-radius: 0.25rem;
+            border: 1px solid #d1d5db;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: #6b7280;
+            background: transparent;
+        }
+
+        .lang-btn.active {
+            background: #f3f4f6;
+            color: #374151;
+            border-color: #9ca3af;
+        }
+
+        .lang-btn:not(.active) {
+            color: #9ca3af;
+            background: transparent;
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: transparent;
+            color: #6b7280;
+        }
+
+        .hero-bg {
+            background-image: url('static/img/landing-page-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .section-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .overlay-light {
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .overlay-dark {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .overlay-beige {
+            background: rgba(245, 237, 230, 0.5);
+        }
+
+        .text-shine {
+            background: linear-gradient(90deg, #1f2937 0%, #6b7280 50%, #1f2937 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+
+            0%,
+            100% {
+                background-position: -1000px 0;
+            }
+
+            50% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .workflow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border: 2px solid #d9d9d9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-step:hover .step-icon {
+            background: linear-gradient(135deg, #e8e8e8 0%, #d9d9d9 100%);
+            transform: scale(1.1);
+            border-color: #a8845d;
+        }
+
+        .step-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4b5563;
+            text-align: center;
+        }
+
+        .workflow-arrow {
+            font-size: 2rem;
+            color: #a8845d;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .workflow-arrow {
+                transform: rotate(90deg);
+                margin: 0 1.5rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full top-0 z-50 backdrop-blur-md bg-white/90 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">GS</h1>
+            <div class="flex gap-6 items-center">
+                <a href="#services" class="text-sm hover:text-amber-700 transition text-gray-700">Services</a>
+                <a href="#approach" class="text-sm hover:text-amber-700 transition text-gray-700">Approach</a>
+                <div class="lang-toggle">
+                    <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn active" id="lang-fr" onclick="setLanguage('fr')">FR</button>
+                </div>
+                <button
+                    class="bg-gray-900 hover:bg-gray-800 text-white px-6 py-2 rounded-lg font-semibold transition text-sm">
+                    <a href="mailto:gsabourin.dev@gmail.com" style="padding: 20px; margin:-20px">Get Started</a>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden">
+        <div class="overlay-dark absolute inset-0"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 text-center z-10">
+            <!-- <div class="backdrop-blur-lg bg-white/10 border border-white/30 p-10 lg:p-16 rounded-3xl shadow-2xl max-w-4xl mx-auto"> -->
+<h2 class="text-5xl lg:text-7xl font-bold leading-tight mb-6 tracking-tight text-white hero-title">
+        Automate Your Repetitive Tasks
+            </h2>
+
+            <p class="text-lg lg:text-xl text-gray-100 max-w-2xl mx-auto mb-10">
+                I work with companies to identify bottlenecks, design intelligent automation solutions, and build custom
+                workflows that save time and generate revenue.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="bg-white text-gray-900 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition transform hover:scale-105">
+                    <a href="mailto:gsabourin.dev@gmail.com" style="padding:30px; margin:-30px">Schedule a
+                        Consultation</a>
+                </button>
+                <button
+                    class="border-2 border-white hover:bg-white/10 text-white px-8 py-4 rounded-lg font-semibold text-lg transition">
+                    <a href="#workflows" style="padding:30px; margin:-30px">See How It Works</a>
+                </button>
+            </div>
+            <!--</div> -->
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="pt-20 lg:pt-32 pb-0 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl lg:text-6xl font-bold mb-4 text-gray-900">What I Build</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Custom solutions tailored to your business, powered by AI where it matters most.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="card-hover relative bg-white p-8 rounded-2xl border border-gray-200 shadow-lg overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-amber-50 to-stone-50 opacity-0 group-hover:opacity-100 transition">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="mb-4">
+                            <img src="static/img/settings.png" alt="Custom automation icon" class="w-10 h-10">
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4 text-gray-900">Custom Automation</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            I analyze your workflows and build bespoke automation solutions that eliminate manual,
+                            repetitive tasks. From data entry to complex processes, every solution is designed for your
+                            specific business.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div
+                    class="card-hover relative bg-white p-8 rounded-2xl border border-gray-200 shadow-lg overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-stone-50 to-amber-50 opacity-0 group-hover:opacity-100 transition">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="mb-4">
+                            <img src="static/img/email.png" alt="Email automation icon" class="w-10 h-10">
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4 text-gray-900">Email & Communications</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Intelligent email automation, follow-ups, and communication workflows. Never miss a lead or
+                            forget a task again with AI-powered systems that work while you sleep.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div
+                    class="card-hover relative bg-white p-8 rounded-2xl border border-gray-200 shadow-lg overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-amber-50 to-stone-50 opacity-0 group-hover:opacity-100 transition">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="mb-4">
+                            <img src="static/img/star.png" alt="CRM automation icon" class="w-10 h-10">
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4 text-gray-900">Review Management CRM</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Turn Google reviews into business insights. Automated request systems, sentiment analysis,
+                            and smart follow-ups that help you build reputation and identify issues early.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div
+                    class="card-hover relative bg-white p-8 rounded-2xl border border-gray-200 shadow-lg overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-stone-50 to-amber-50 opacity-0 group-hover:opacity-100 transition">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="mb-4">
+                            <img src="static/img/ai.png" alt="Custom automation icon" class="w-10 h-10">
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4 text-gray-900">AI-Powered Workflows</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Advanced solutions using LLMs and intelligent agents. From content generation to
+                            data analysis, I leverage cutting-edge AI to solve your hardest and most time-consuming
+                            problems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOWS VISUALIZATION SECTION -->
+    <section id="workflows" class="pt-0 pb-0 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl lg:text-6xl font-bold mb-4 text-gray-900">Real-World Workflows</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    See how automation transforms your business processes
+                </p>
+            </div>
+
+            <!-- Workflow 1: Lead Generation -->
+            <div class="mb-16">
+                <h4 class="text-2xl font-bold mb-8 text-gray-900 text-center">Lead Generation Workflow</h4>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
+                        <!-- Step 1 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/email.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Inbound Leads</div>
+                            <p class="text-sm text-gray-500 text-center">Emails from your sales channels</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 2 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/tag.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Classify</div>
+                            <p class="text-sm text-gray-500 text-center">Auto-categorize by source</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 3 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/score.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Score & Qualify</div>
+                            <p class="text-sm text-gray-500 text-center">AI-powered lead scoring</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 4 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/ai.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">CRM Sync</div>
+                            <p class="text-sm text-gray-500 text-center">Auto-populate your CRM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow 2: Email Processing -->
+            <div class="mb-16">
+                <h4 class="text-2xl font-bold mb-8 text-gray-900 text-center">Email Automation Workflow</h4>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
+                        <!-- Step 1 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/email.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Email Received</div>
+                            <p class="text-sm text-gray-500 text-center">Customer inquiry arrives</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 2 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/mag.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Parse & Extract</div>
+                            <p class="text-sm text-gray-500 text-center">Pull key information</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 3 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/ai.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Generate Response</div>
+                            <p class="text-sm text-gray-500 text-center">AI drafts personalized reply</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 4 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/send.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Send & Log</div>
+                            <p class="text-sm text-gray-500 text-center">Auto-send and track</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow 3: Document Processing -->
+            <div>
+                <h4 class="text-2xl font-bold mb-8 text-gray-900 text-center">Document Processing Workflow</h4>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
+                        <!-- Step 1 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/file.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Upload Document</div>
+                            <p class="text-sm text-gray-500 text-center">Files from any source</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 2 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/eye.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">OCR & Analyze</div>
+                            <p class="text-sm text-gray-500 text-center">Extract text & data</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 3 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/organize.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Structure Data</div>
+                            <p class="text-sm text-gray-500 text-center">Organize into tables</p>
+                        </div>
+
+                        <div class="workflow-arrow hidden lg:block">→</div>
+                        <div class="workflow-arrow lg:hidden">↓</div>
+
+                        <!-- Step 4 -->
+                        <div class="workflow-step flex-1">
+                            <div class="mb-4 step-icon">
+                                <img src="static/img/floppy.png" alt="Custom automation icon" class="w-10 h-10">
+                            </div>
+                            <div class="step-label">Store & Archive</div>
+                            <p class="text-sm text-gray-500 text-center">Ready for next steps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="relative pt-0 pb-32 section-bg"
+        style="background-image: url('https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&q=80&auto=format&fit=crop');">
+        <div class="overlay-beige absolute inset-0"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
+            <div class="max-w-3xl">
+                <h3 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight text-gray-900">
+                    Save Hours,<br><span class="text-amber-800">Generate Revenue</span>
+                </h3>
+                <p class="text-xl text-gray-800 mb-8">
+                    The average business loses 40% of productivity to repetitive tasks. I help you reclaim that time and
+                    redirect it toward growth. With hours of time saved every day, my solutions directly
+                    impact my clients' bottom line.
+                </p>
+                <ul class="space-y-3 text-lg text-gray-700">
+                    <li class="flex items-center gap-3">
+                        <span class="text-amber-700 text-2xl">✓</span> 
+                        <span>Faster execution, fewer errors</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="text-amber-700 text-2xl">✓</span> 
+                        <span>Scale without scaling your team</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="text-amber-700 text-2xl">✓</span> 
+                        <span>Real-time insights and reporting</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPROACH SECTION -->
+    <section id="approach" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h3 class="text-5xl lg:text-6xl font-bold text-center mb-16 text-gray-900">My Approach</h3>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center text-2xl font-bold mb-6 text-white">
+                        01</div>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-900">Diagnose</h4>
+                    <p class="text-gray-600">I deeply understand your workflows to identify bottlenecks, pain points,
+                        and optimization opportunities that truly matter to your business.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-amber-700 rounded-full flex items-center justify-center text-2xl font-bold mb-6 text-white">
+                        02</div>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-900">Design</h4>
+                    <p class="text-gray-600">Together, we architect a solution that's simple to use, maintainable, and
+                        scales with your growth—whether AI-powered or traditional automation.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-stone-700 rounded-full flex items-center justify-center text-2xl font-bold mb-6 text-white">
+                        03</div>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-900">Deploy & Optimize</h4>
+                    <p class="text-gray-600">I build, test, and deploy your solution with hands-on training for your
+                        team. Continuous monitoring ensures peak performance and ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECOND IMAGE SECTION -->
+    <section class="relative py-32 section-bg"
+        style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop');">
+        <div class="overlay-light absolute inset-0"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 z-10 text-right">
+            <div class="max-w-3xl ml-auto">
+                <h3 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight text-gray-900">
+                    Built for<br>
+                    <span class="text-amber-800">Your Growth</span>
+                </h3>
+                <p class="text-xl text-gray-800 mb-8">
+                    Whether you're a solopreneur or a growing team, I build solutions that grow with you. Start small,
+                    scale fast. Every solution is designed to be efficient, maintainable, and evolve as your needs
+                    change.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-20 lg:py-32 bg-gray-900">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <h3 class="text-4xl lg:text-5xl font-bold mb-6 text-white">
+                Ready to Transform Your Workflows?
+            </h3>
+            <p class="text-xl text-gray-300 mb-10">
+                Let's talk about how automation can save your team hours and unlock new revenue streams.
+            </p>
+            <button
+                class="bg-white text-gray-900 hover:bg-gray-100 px-10 py-4 rounded-lg font-bold text-lg transition transform hover:scale-105">
+                <a href="mailto:gsabourin.dev@gmail.com" style="padding:30px; margin:-30px">Schedule Your
+                    Consultation</a>
+            </button>
+            <p class="text-gray-400 mt-6 text-sm">
+                First consultation is free. No obligation.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-100 border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center text-gray-600 text-sm mb-4">
+                <p>&copy; 2026 GS Automation Consulting. All rights reserved.</p>
+            </div>
+            <div class="text-center text-gray-500 text-xs">
+                <p><span class="footer-credit">Icons by</span> <a href="https://icons8.com/" target="_blank" class="hover:text-gray-700 transition">Icons8</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Centralized translation object - Single source of truth
+        const translations = {
+            'en': {
+                // Navigation
+                'Services': 'Services',
+                'Approach': 'Approach',
+                'Get Started': 'Get Started',
+                
+                // Hero Section
+                'GS Automation Consulting': 'GS Automation Consulting',
+                'I work with companies to identify bottlenecks, design intelligent automation solutions, and build custom workflows that save time and generate revenue.': 'I work with companies to identify bottlenecks, design intelligent automation solutions, and build custom workflows that save time and generate revenue.',
+                'Schedule a Consultation': 'Schedule a Consultation',
+                'See How It Works': 'See How It Works',
+                
+                // Services Section
+                'What I Build': 'What I Build',
+                'Custom solutions tailored to your business, powered by AI where it matters most.': 'Custom solutions tailored to your business, powered by AI where it matters most.',
+                'Custom Automation': 'Custom Automation',
+                'Personalized workflow analysis and custom automation strategies built for your specific business needs.': 'Personalized workflow analysis and custom automation strategies built for your specific business needs.',
+                'Email & Communications': 'Email & Communications',
+                'Intelligent email parsing, response generation, and intelligent routing to the right team members.': 'Intelligent email parsing, response generation, and intelligent routing to the right team members.',
+                'Review Management CRM': 'Review Management CRM',
+                'Automatically collect, organize, and analyze Google reviews. Transform feedback into actionable business insights.': 'Automatically collect, organize, and analyze Google reviews. Transform feedback into actionable business insights.',
+                'AI-Powered Workflows': 'AI-Powered Workflows',
+                'Advanced solutions using LLMs and intelligent agents. From content generation to predictive analytics.': 'Advanced solutions using LLMs and intelligent agents. From content generation to predictive analytics.',
+                
+                // Workflows Section
+                'Real-World Workflows': 'Real-World Workflows',
+                'See how automation transforms your business processes': 'See how automation transforms your business processes',
+                'Lead Generation Workflow': 'Lead Generation Workflow',
+                'Inbound Leads': 'Inbound Leads',
+                'Capture all lead sources': 'Capture all lead sources',
+                'Classify': 'Classify',
+                'Categorize by type': 'Categorize by type',
+                'Score & Qualify': 'Score & Qualify',
+                'AI-powered lead scoring': 'AI-powered lead scoring',
+                'CRM Sync': 'CRM Sync',
+                'Auto-populate your CRM': 'Auto-populate your CRM',
+                'Email Automation Workflow': 'Email Automation Workflow',
+                'Email Received': 'Email Received',
+                'Trigger automation': 'Trigger automation',
+                'Parse & Extract': 'Parse & Extract',
+                'Pull key information': 'Pull key information',
+                'Generate Response': 'Generate Response',
+                'AI-powered reply': 'AI-powered reply',
+                'Send & Log': 'Send & Log',
+                'Update records': 'Update records',
+                'Document Processing Workflow': 'Document Processing Workflow',
+                'Upload': 'Upload',
+                'Accept any format': 'Accept any format',
+                'OCR & Analyze': 'OCR & Analyze',
+                'Extract all data': 'Extract all data',
+                'Structure Data': 'Structure Data',
+                'Standardize format': 'Standardize format',
+                'Store & Archive': 'Store & Archive',
+                'Organize by category': 'Organize by category',
+                
+                // Approach Section
+                'My Approach': 'My Approach',
+                'Diagnose': 'Diagnose',
+                'I deeply understand your workflows to identify bottlenecks, pain points, and optimization opportunities that truly matter to your business.': 'I deeply understand your workflows to identify bottlenecks, pain points, and optimization opportunities that truly matter to your business.',
+                'Design': 'Design',
+                'Together, we architect a solution that\'s simple to use, maintainable, and scales with your growth—whether AI-powered or traditional automation.': 'Together, we architect a solution that\'s simple to use, maintainable, and scales with your growth—whether AI-powered or traditional automation.',
+                'Deploy & Optimize': 'Deploy & Optimize',
+                'I build, test, and deploy your solution with hands-on training for your team. Continuous monitoring ensures peak performance and ROI.': 'I build, test, and deploy your solution with hands-on training for your team. Continuous monitoring ensures peak performance and ROI.',
+                
+                // First Image Section
+                'Save Hours, Generate Revenue': 'Save Hours, Generate Revenue',
+                'The average business loses 40% of productivity to repetitive tasks. I help you reclaim that time and redirect it toward growth. My clients typically see 20-30 hours of time saved per week, directly impacting their bottom line.': 'The average business loses 40% of productivity to repetitive tasks. I help you reclaim that time and redirect it toward growth. My clients typically see 20-30 hours of time saved per week, directly impacting their bottom line.',
+                'Faster execution, fewer errors': 'Faster execution, fewer errors',
+                'Scale without scaling your team': 'Scale without scaling your team',
+                'Real-time insights and reporting': 'Real-time insights and reporting',
+                
+                // Second Image Section
+                'Built for Your Growth': 'Built for Your Growth',
+                'Whether you\'re a solopreneur or a growing team, I build solutions that grow with you. Start small, scale fast. Every solution is designed to be efficient, maintainable, and evolve as your needs change.': 'Whether you\'re a solopreneur or a growing team, I build solutions that grow with you. Start small, scale fast. Every solution is designed to be efficient, maintainable, and evolve as your needs change.',
+                
+                // CTA Section
+                'Ready to Transform Your Workflows?': 'Ready to Transform Your Workflows?',
+                'Let\'s talk about how automation can save your team hours and unlock new revenue streams.': 'Let\'s talk about how automation can save your team hours and unlock new revenue streams.',
+                'Schedule Your Consultation': 'Schedule Your Consultation',
+                'First consultation is free. No obligation.': 'First consultation is free. No obligation.',
+                
+                // Footer
+                '© 2026 GS Automation Consulting. All rights reserved.': '© 2026 GS Automation Consulting. All rights reserved.',
+                'Icons by': 'Icons by'
+            },
+            'fr': {
+                // Navigation
+                'Services': 'Services',
+                'Approach': 'Approche',
+                'Get Started': 'Commencer',
+                
+                // Hero Section
+                'GS Automation Consulting': 'GS Automation Consulting',
+                'I work with companies to identify bottlenecks, design intelligent automation solutions, and build custom workflows that save time and generate revenue.': 'Je travaille avec des entreprises pour identifier les goulots d\'étranglement, concevoir des solutions d\'automatisation intelligentes et créer des flux de travail personnalisés qui économisent du temps et génèrent des revenus.',
+                'Schedule a Consultation': 'Planifiez une Consultation',
+                'See How It Works': 'Voir Comment Cela Fonctionne',
+                
+                // Services Section
+                'What I Build': 'Ce Que Je Crée',
+                'Custom solutions tailored to your business, powered by AI where it matters most.': 'Des solutions personnalisées adaptées à votre entreprise, alimentées par l\'IA où cela compte vraiment.',
+                'Custom Automation': 'Automatisation Personnalisée',
+                'Personalized workflow analysis and custom automation strategies built for your specific business needs.': 'Analyse des flux de travail personnalisée et stratégies d\'automatisation personnalisées adaptées à vos besoins spécifiques.',
+                'Email & Communications': 'Email & Communications',
+                'Intelligent email parsing, response generation, and intelligent routing to the right team members.': 'Analyse intelligente des emails, génération de réponses et routage intelligent vers les bons membres de l\'équipe.',
+                'Review Management CRM': 'CRM de Gestion des Avis',
+                'Automatically collect, organize, and analyze Google reviews. Transform feedback into actionable business insights.': 'Collectez, organisez et analysez automatiquement les avis Google. Transformez les commentaires en insights métier exploitables.',
+                'AI-Powered Workflows': 'Flux de Travail Alimentés par l\'IA',
+                'Advanced solutions using LLMs and intelligent agents. From content generation to predictive analytics.': 'Solutions avancées utilisant les LLM et les agents intelligents. De la génération de contenu à l\'analyse prédictive.',
+                
+                // Workflows Section
+                'Real-World Workflows': 'Flux de Travail Réels',
+                'See how automation transforms your business processes': 'Voyez comment l\'automatisation transforme vos processus métier',
+                'Lead Generation Workflow': 'Flux de Génération de Leads',
+                'Inbound Leads': 'Leads Entrants',
+                'Capture all lead sources': 'Capturez toutes les sources de leads',
+                'Classify': 'Classer',
+                'Categorize by type': 'Catégoriser par type',
+                'Score & Qualify': 'Notation & Qualification',
+                'AI-powered lead scoring': 'Notation des leads alimentée par l\'IA',
+                'CRM Sync': 'Sync CRM',
+                'Auto-populate your CRM': 'Remplir automatiquement votre CRM',
+                'Email Automation Workflow': 'Flux d\'Automatisation d\'Email',
+                'Email Received': 'Email Reçu',
+                'Trigger automation': 'Déclencher l\'automatisation',
+                'Parse & Extract': 'Analyser & Extraire',
+                'Pull key information': 'Extraire les informations clés',
+                'Generate Response': 'Générer une Réponse',
+                'AI-powered reply': 'Réponse alimentée par l\'IA',
+                'Send & Log': 'Envoyer & Enregistrer',
+                'Update records': 'Mettre à jour les enregistrements',
+                'Document Processing Workflow': 'Flux de Traitement de Documents',
+                'Upload': 'Télécharger',
+                'Accept any format': 'Accepter n\'importe quel format',
+                'OCR & Analyze': 'OCR & Analyser',
+                'Extract all data': 'Extraire toutes les données',
+                'Structure Data': 'Structurer les Données',
+                'Standardize format': 'Standardiser le format',
+                'Store & Archive': 'Stocker & Archiver',
+                'Organize by category': 'Organiser par catégorie',
+                
+                // Approach Section
+                'My Approach': 'Mon Approche',
+                'Diagnose': 'Diagnostiquer',
+                'I deeply understand your workflows to identify bottlenecks, pain points, and optimization opportunities that truly matter to your business.': 'Je comprends profondément vos flux de travail pour identifier les goulots d\'étranglement, les points faibles et les opportunités d\'optimisation qui comptent vraiment pour votre entreprise.',
+                'Design': 'Concevoir',
+                'Together, we architect a solution that\'s simple to use, maintainable, and scales with your growth—whether AI-powered or traditional automation.': 'Ensemble, nous concevons une solution simple d\'utilisation, maintenable et qui évolue avec votre croissance - qu\'elle soit alimentée par l\'IA ou une automatisation traditionnelle.',
+                'Deploy & Optimize': 'Déployer & Optimiser',
+                'I build, test, and deploy your solution with hands-on training for your team. Continuous monitoring ensures peak performance and ROI.': 'Je construis, teste et déploie votre solution avec une formation pratique pour votre équipe. La surveillance continue garantit des performances optimales et un ROI.',
+                
+                // First Image Section
+                'Save Hours, Generate Revenue': 'Économisez des Heures, Générez des Revenus',
+                'The average business loses 40% of productivity to repetitive tasks. I help you reclaim that time and redirect it toward growth. My clients typically see 20-30 hours of time saved per week, directly impacting their bottom line.': 'L\'entreprise moyenne perd 40% de productivité sur les tâches répétitives. Je vous aide à récupérer ce temps et à le rediriger vers la croissance. Mes clients économisent généralement 20 à 30 heures par semaine, impactant directement leur résultat net.',
+                'Faster execution, fewer errors': 'Exécution plus rapide, moins d\'erreurs',
+                'Scale without scaling your team': 'Évolutivité sans augmenter votre équipe',
+                'Real-time insights and reporting': 'Insights en temps réel et rapports',
+                
+                // Second Image Section
+                'Built for Your Growth': 'Construit pour Votre Croissance',
+                'Whether you\'re a solopreneur or a growing team, I build solutions that grow with you. Start small, scale fast. Every solution is designed to be efficient, maintainable, and evolve as your needs change.': 'Que vous soyez un entrepreneur indépendant ou une équipe en croissance, je construis des solutions qui grandissent avec vous. Commencez petit, passez à l\'échelle rapidement. Chaque solution est conçue pour être efficace, maintenable et évoluer selon vos besoins.',
+                
+                // CTA Section
+                'Ready to Transform Your Workflows?': 'Prêt à Transformer Vos Flux de Travail?',
+                'Let\'s talk about how automation can save your team hours and unlock new revenue streams.': 'Parlons de la façon dont l\'automatisation peut économiser des heures à votre équipe et débloquer de nouveaux flux de revenus.',
+                'Schedule Your Consultation': 'Planifiez Votre Consultation',
+                'First consultation is free. No obligation.': 'Première consultation gratuite. Aucune obligation.',
+                
+                // Footer
+                '© 2026 GS Automation Consulting. All rights reserved.': '© 2026 GS Automation Consulting. Tous droits réservés.',
+                'Icons by': 'Icônes par'
+            }
+        };
+
+        // Set default language to French
+        let currentLanguage = localStorage.getItem('language') || 'fr';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            // Update language toggle buttons
+            document.getElementById('lang-en').classList.toggle('active', currentLanguage === 'en');
+            document.getElementById('lang-fr').classList.toggle('active', currentLanguage === 'fr');
+
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-en][data-fr]').forEach(element => {
+                const text = element.getAttribute(`data-${currentLanguage}`);
+                element.textContent = text;
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = currentLanguage;
+        }
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', updateLanguage);
+        updateLanguage();
+    </script>
